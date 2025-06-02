@@ -16,5 +16,8 @@ COPY --from=build /app/publish .
 
 EXPOSE 80
 
+# Kestrel config
+ENV ASPNETCORE_URLS=http://0.0.0.0:80
+
 # Start the application
 ENTRYPOINT ["dotnet", "DemoAPI.dll"]

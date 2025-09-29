@@ -5,9 +5,5 @@ pool:
   name: Default
 
 steps:
-  - script: echo hello
-  - script: echo hello
-  - script: echo hello
-  - script: echo hello
-  - script: echo hello
-  - script: echo hello
+  - script: echo "Hello 1 $(myVar)"
+  - script: echo "Hello 2 %MYVAR%"

@@ -3,7 +3,19 @@ trigger:
 
 pool:
   name: Default
+  
+parameters:
+  - name: MyVar
+    type: string
+    default: 'dev'
+    values:
+      - 'dev'
+      - 'staging'
+      - 'prod'
+
+variables:
+  MyVar2: ${{ parameters.MyVar }}
 
 steps:
-  - script: echo "Hello 1 $(myVar)"
-  - script: echo "Infos $(Agent.OS) $(Build.BuildId) $(Build.BuildNumber)"
+  - script: echo "Hello $(myVar2)"
+  - script: echo "Hello ${{ parameters.MyVar }}"

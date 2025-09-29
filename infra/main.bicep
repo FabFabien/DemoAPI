@@ -6,3 +6,4 @@ module appService 'modules/appservice-demoapi.bicep' = {
     appName: appName
   }
 }
+

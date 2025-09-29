@@ -13,9 +13,10 @@ jobs:
       sleep 2  # simulate install
       echo "Running frontend tests..."
       sleep 3  # simulate tests
-      exit 0
+      exit 1
     displayName: FrontendTests
 - job: BackendTests
+  dependsOn: FrontendTests
   steps:
   - checkout: none
   - script: |

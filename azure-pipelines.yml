@@ -1,8 +1,10 @@
-stages:
-  - stage : MonStage1
-    jobs:
-    - job: MonJob1
-      pool:
-       name: Default
-      steps:
-        - script: echo hello
+pool:
+  name: Default
+
+steps:
+  - script: echo hello
+  - script: echo hello
+  - script: echo hello
+  - script: echo hello
+  - script: echo hello
+  - script: echo hello

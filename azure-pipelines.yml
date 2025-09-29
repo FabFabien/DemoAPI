@@ -4,18 +4,24 @@ trigger:
 pool:
   name: Default
   
-parameters:
-  - name: MyVar
-    type: string
-    default: 'dev'
-    values:
-      - 'dev'
-      - 'staging'
-      - 'prod'
-
-variables:
-  MyVar2: ${{ parameters.MyVar }}
-
-steps:
-  - script: echo "Hello $(myVar2)"
-  - script: echo "Hello ${{ parameters.MyVar }}"
+jobs:
+- job: FrontendTests
+  steps:
+  - checkout: none
+  - script: |
+      echo "Installing frontend dependencies..."
+      sleep 2  # simulate install
+      echo "Running frontend tests..."
+      sleep 3  # simulate tests
+      exit 0
+    displayName: FrontendTests
+- job: BackendTests
+  steps:
+  - checkout: none
+  - script: |
+      echo "Installing backend dependencies..."
+      sleep 2
+      echo "Running backend tests..."
+      sleep 3
+      exit 0
+    displayName: BackendTests

@@ -6,4 +6,4 @@ pool:
 
 steps:
   - script: echo "Hello 1 $(myVar)"
-  - script: echo "Hello 2 %MYVAR%"
+  - script: echo "Infos $(Agent.OS) $(Build.BuildId) $(Build.BuildNumber)"

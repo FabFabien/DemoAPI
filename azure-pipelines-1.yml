@@ -1,27 +1,20 @@
-resources:
-  repositories:
-    - repository: templates
-      type: git
-      name: RessourcesRepo
-
 trigger:
-- main
+- azure-pipelines
 
 pool:
   name: 'default'
 
-parameters:
-  - name: mode
-    type: string
-    default: 'full'
-    values:
-      - full
-      - light
-      
 jobs:
-  - job: EchoTest
-    steps:
-      - script: echo Hello
-  - template: YAML/Templates/DisplayEnv.yml@templates
-    parameters:
-      mode: ${{ parameters.mode }}
+- job: BuildMatrix
+  displayName: Build across configurations
+  strategy:
+    matrix:
+      Debug_Windows:
+        buildConfiguration: Debug
+        platform: windows
+      Release_Linux:
+        buildConfiguration: Release
+        platform: linux
+  steps:
+  - script: echo "Building with $(buildConfiguration) on $(platform)"
+    displayName: Run build

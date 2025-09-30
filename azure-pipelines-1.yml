@@ -2,19 +2,13 @@ trigger:
 - azure-pipelines
 
 pool:
-  name: 'default'
+  vmImage: 'ubuntu-latest'  # Agent Microsoft-hosted
 
 jobs:
-- job: BuildMatrix
-  displayName: Build across configurations
-  strategy:
-    matrix:
-      Debug_Windows:
-        buildConfiguration: Debug
-        platform: windows
-      Release_Linux:
-        buildConfiguration: Release
-        platform: linux
+- job: RunInDocker
+  container: mcr.microsoft.com/dotnet/sdk:7.0  # Exemple: SDK .NET dans un conteneur
   steps:
-  - script: echo "Building with $(buildConfiguration) on $(platform)"
-    displayName: Run build
+  - script: |
+      dotnet --version
+      echo "Running in Docker!"
+    displayName: 'Run inside Docker container'

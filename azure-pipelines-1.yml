@@ -29,10 +29,12 @@ steps:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
-- task: VSTest@2
+- task: DotNetCoreCLI@2
+  displayName: 'Run unit tests'
   inputs:
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
+    command: 'test'
+    arguments: '--configuration $(buildConfiguration) --collect:"Code Coverage" --logger trx'
+
 
 - task: PublishBuildArtifacts@1
   condition: succeeded()
@@ -41,5 +43,3 @@ steps:
     ArtifactName: 'drop'
     publishLocation: 'Container'
     
-- script: echo 'Unit test failed'
-  condition: failed()

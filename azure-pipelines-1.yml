@@ -1,45 +1,27 @@
-# ASP.NET
-# Build and test ASP.NET projects.
-# Add steps that publish symbols, save build artifacts, deploy, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/apps/aspnet/build-aspnet-4
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: RessourcesRepo
 
 trigger:
-- azure-pipelines
+- main
 
 pool:
-  name: Default
+  name: 'default'
 
-variables:
-  solution: '**/*.sln'
-  buildPlatform: 'Any CPU'
-  buildConfiguration: 'Release'
-  ConnectionStrings.DefaultConnection: 'CSTEST'
-
-steps:
-- task: NuGetToolInstaller@1
-
-- task: NuGetCommand@2
-  inputs:
-    restoreSolution: '$(solution)'
-    
-- task: VSBuild@1
-  inputs:
-    solution: '$(solution)'
-    msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
-
-- task: DotNetCoreCLI@2
-  displayName: 'Run unit tests'
-  inputs:
-    command: 'test'
-    arguments: '--configuration $(buildConfiguration) --collect:"Code Coverage" --logger trx'
-
-
-- task: PublishBuildArtifacts@1
-  condition: succeeded()
-  inputs:
-    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
-    ArtifactName: 'drop'
-    publishLocation: 'Container'
-    
+parameters:
+  - name: mode
+    type: string
+    default: 'full'
+    values:
+      - full
+      - light
+      
+jobs:
+  - job: EchoTest
+    steps:
+      - script: echo Hello
+  - template: YAML/Templates/DisplayEnv.yml@templates
+    parameters:
+      mode: ${{ parameters.mode }}

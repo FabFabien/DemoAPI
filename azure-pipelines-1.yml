@@ -13,6 +13,7 @@ variables:
   solution: '**/*.sln'
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
+  ConnectionStrings.DefaultConnection: 'CSTEST'
 
 steps:
 - task: NuGetToolInstaller@1
@@ -32,6 +33,11 @@ steps:
   inputs:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
+
+- task: FileTransform@2
+  inputs:
+    folderPath: '$(build.artifactStagingDirectory)/**/*.zip'
+    jsonTargetFiles: '**/appsettings.json'
 
 - task: PublishBuildArtifacts@1
   inputs:

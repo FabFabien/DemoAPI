@@ -21,7 +21,7 @@ namespace DemoAPI.Services
             if (b == 0)
                 throw new DivideByZeroException("Cannot divide by zero.");
 
-            return a / b;
+            return a + b;
         }
     }
 }
